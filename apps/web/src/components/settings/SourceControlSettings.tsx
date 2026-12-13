@@ -207,7 +207,7 @@ function itemSummary({
               <T>Authenticated</T>
             </span>
           )}
-          {authDetail ? <span>· {authDetail}</span> : null}
+          {authDetail ? <span>{authDetail}</span> : null}
         </>
       );
     }
@@ -320,7 +320,7 @@ function DiscoveryItemRow({
                 </Badge>
               ) : null}
             </div>
-            <p className="flex min-w-0 flex-wrap items-center gap-x-1 text-xs leading-normal text-muted-foreground/80">
+            <p className="flex min-w-0 flex-wrap items-center gap-x-1.5 text-xs leading-normal text-muted-foreground/80">
               {itemSummary({ item, auth, authAccount, resolve: messages })}
             </p>
           </div>
@@ -462,7 +462,7 @@ export function SourceControlSettingsPanel() {
   const environmentId =
     environment?.connection.phase === "connected" ? environment.environmentId : null;
   const aggregate = scope.environmentIds.length !== 1 && connectedEnvironments.length > 1;
-  const environmentSuffix = aggregate && environment ? ` · ${environment.label}` : "";
+  const environmentSuffix = aggregate && environment ? `, ${environment.label}` : "";
   const discovery = useEnvironmentQuery(
     environmentId === null
       ? null

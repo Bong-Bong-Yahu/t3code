@@ -229,7 +229,7 @@ function LinkRowImpl({
               render={<span className={PULL_REQUEST_ROW_NUMBER_CLASS} />}
               label={
                 <>
-                  {resolve(SOURCE_LABELS[link.source])} · <RelativeTime timestamp={link.linkedAt} />
+                  {resolve(SOURCE_LABELS[link.source])}, <RelativeTime timestamp={link.linkedAt} />
                 </>
               }
             >
@@ -635,7 +635,7 @@ function EnabledThreadPullRequestsPanel({ threadRef }: { threadRef: ScopedThread
                     one: part`${{ openCount }} open`,
                     other: part`${{ openCount }} open`,
                   },
-                )} · ${plural(
+                )}, ${plural(
                   { linkCount },
                   {
                     one: part`${{ linkCount }} linked`,
@@ -645,7 +645,7 @@ function EnabledThreadPullRequestsPanel({ threadRef }: { threadRef: ScopedThread
               : null}
             {lastSynced ? (
               <>
-                {" · "}
+                {", "}
                 <T context="followed by a relative time such as 5m ago or just now">
                   synced{" "}
                   <Var>

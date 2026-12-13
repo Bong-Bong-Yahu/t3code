@@ -403,7 +403,7 @@ export default function SideThreadPane(props: {
           trailing={
             <>
               {subagentStatus !== null ? (
-                <span className="flex shrink-0 items-center gap-1 text-2xs tabular-nums text-muted-foreground">
+                <span className="flex shrink-0 items-center gap-1.5 text-2xs tabular-nums text-muted-foreground">
                   <span
                     className={
                       subagentRunning
@@ -417,7 +417,6 @@ export default function SideThreadPane(props: {
                   </span>
                   {showSubagentElapsed && subagentTiming !== null ? (
                     <>
-                      <span aria-hidden>·</span>
                       <AgentElapsed agent={subagentTiming} compact />
                     </>
                   ) : null}

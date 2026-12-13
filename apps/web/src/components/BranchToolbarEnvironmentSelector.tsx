@@ -129,7 +129,7 @@ export const BranchToolbarEnvironmentSelector = memo(function BranchToolbarEnvir
         label={
           <>
             {autoEnvironmentLabel ?? activeEnvironment?.label ?? gt`Run on`}
-            {shortcutLabel ? ` · ${shortcutLabel}` : null}
+            {shortcutLabel ? `, ${shortcutLabel}` : null}
           </>
         }
       >

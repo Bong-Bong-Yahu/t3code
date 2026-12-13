@@ -134,7 +134,7 @@ export function LinkedEnvironmentsSettings({
   return (
     <SettingsSection
       {...(isSearchTarget ? { id: search.id } : {})}
-      title={environmentLabel === null ? search.title : `${search.title} · ${environmentLabel}`}
+      title={environmentLabel === null ? search.title : `${search.title}, ${environmentLabel}`}
       headerAction={
         canLink ? (
           <div className="flex items-center gap-2">
@@ -203,7 +203,7 @@ function LinkedEnvironmentRow({
             <h3 className="text-sm font-medium text-foreground">{link.label}</h3>
           </div>
           <p className="text-xs text-muted-foreground">
-            {m(accessConfig[link.access].label)} · {status}
+            {m(accessConfig[link.access].label)}, {status}
           </p>
           <p className="truncate text-xs text-muted-foreground/80">{link.urls.join(", ")}</p>
         </div>

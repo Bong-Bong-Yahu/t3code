@@ -1118,9 +1118,9 @@ export function ProviderInstanceCard({
             </Var>
           </T>
         </span>
-        {authLabel ? <span>· {authLabel}</span> : null}
+        {authLabel ? <span>{authLabel}</span> : null}
         {inlineStatusDetail ? (
-          <span className="min-w-0 [overflow-wrap:anywhere]">· {inlineStatusDetail}</span>
+          <span className="min-w-0 [overflow-wrap:anywhere]">{inlineStatusDetail}</span>
         ) : null}
       </>
     ) : (
@@ -1128,7 +1128,7 @@ export function ProviderInstanceCard({
         {statusDotNode}
         <span>{summary.headline}</span>
         {inlineStatusDetail ? (
-          <span className="min-w-0 [overflow-wrap:anywhere]">· {inlineStatusDetail}</span>
+          <span className="min-w-0 [overflow-wrap:anywhere]">{inlineStatusDetail}</span>
         ) : null}
       </>
     );
@@ -1273,11 +1273,11 @@ export function ProviderInstanceCard({
                   className="pointer-events-auto line-clamp-2 [overflow-wrap:anywhere]"
                 >
                   {updateProgress ? (
-                    gt`Updating · ${{ progress: updateProgress }}`
+                    gt`Updating, ${{ progress: updateProgress }}`
                   ) : (
                     <>
                       {summary.headline}
-                      {needsAttention && inlineStatusDetail ? ` · ${inlineStatusDetail}` : null}
+                      {needsAttention && inlineStatusDetail ? `, ${inlineStatusDetail}` : null}
                     </>
                   )}
                 </span>

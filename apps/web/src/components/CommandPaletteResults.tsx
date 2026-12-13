@@ -202,7 +202,7 @@ function ThreadRowContext({
   // A "Project: …" hint already names the project.
   const context = [item.threadSearch.projectTitle, item.threadSearch.environmentLabel]
     .filter((part) => part && part !== item.matchHint?.text)
-    .join(" · ");
+    .join(", ");
   return context ? (
     <span className="max-w-[45%] shrink-0 truncate text-muted-foreground/70 text-xs">
       {context}

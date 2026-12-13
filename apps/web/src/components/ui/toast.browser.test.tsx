@@ -5,28 +5,22 @@ import { render } from "../../../test/render";
 import { ToastProvider, toastManager } from "./toast";
 
 describe("toastManager", () => {
-  it("shows a toast added before any provider mounted", async () => {
-    toastManager.add({ type: "info", title: "Raised before the first render" });
-
+  it("draws an error as its short title only", async () => {
     await using _screen = await render(<ToastProvider>{null}</ToastProvider>);
-
-    await expect.element(page.getByText("Raised before the first render")).toBeVisible();
-  });
-
-  it("clamps a long error description unless the toast asks for all of it", async () => {
-    const clamped = "Clamped: the peer said no. ".repeat(8);
-    const whole = "Whole: the peer said no. ".repeat(8);
-    toastManager.add({ type: "error", title: "Clamped error", description: clamped });
     toastManager.add({
       type: "error",
-      title: "Whole error",
-      description: whole,
-      data: { fullDescription: true },
+      title: "Failed to send message",
+      description: "The long technical reason stays out of sight",
     });
 
-    await using _screen = await render(<ToastProvider>{null}</ToastProvider>);
+    await expect.element(page.getByText("Failed to send message")).toBeVisible();
+    await expect.element(page.getByText("The long technical reason")).not.toBeInTheDocument();
+  });
 
-    await expect.element(page.getByText(clamped.trim())).toHaveClass("line-clamp-4");
-    await expect.element(page.getByText(whole.trim())).not.toHaveClass("line-clamp-4");
+  it("draws no toast for info, closing it as it arrives", async () => {
+    await using _screen = await render(<ToastProvider>{null}</ToastProvider>);
+    toastManager.add({ type: "info", title: "Raised before the first render" });
+
+    await expect.element(page.getByText("Raised before the first render")).not.toBeInTheDocument();
   });
 });

@@ -1690,7 +1690,7 @@ const SETTINGS_SEARCH_ITEMS = [
   },
   {
     id: "archive",
-    title: msg("Archived threads"),
+    title: msg("Recently deleted"),
     to: "/settings/archived",
     searchTerms: [msg("restore reopen deleted history projects")],
   },

@@ -76,13 +76,11 @@ import {
   ArrowRightIcon,
   BotIcon,
   CircleAlertIcon,
-  MessageSquareIcon,
   MessagesSquareIcon,
   Minimize2Icon,
   ChevronDownIcon,
   ChevronRightIcon,
 } from "lucide-react";
-import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "../ui/empty";
 import { Skeleton } from "../ui/skeleton";
 import { ExpandedImagePreview } from "./ExpandedImagePreview";
 import {
@@ -1706,21 +1704,6 @@ const ConversationTimeline = memo(function ConversationTimeline({
               {footerStatus}
             </div>
           )}
-          {hideEmptyPlaceholder ? null : (
-            <Empty size="compact">
-              <EmptyMedia variant="icon">
-                <MessageSquareIcon />
-              </EmptyMedia>
-              <EmptyHeader>
-                <EmptyTitle>
-                  <T>No messages yet</T>
-                </EmptyTitle>
-                <EmptyDescription>
-                  <T>Send a message to start the conversation.</T>
-                </EmptyDescription>
-              </EmptyHeader>
-            </Empty>
-          )}
         </div>
       </>
     );
@@ -2227,7 +2210,7 @@ function TurnFoldTimelineRow({ row }: { row: Extract<TimelineRow, { kind: "turn-
           loading={loading}
           onToggle={toggle}
           agents={row.agents}
-          label={error ? `${row.label} · ${error}` : row.label}
+          label={error ? `${row.label}, ${error}` : row.label}
         />
         <TimelineRowTimestamp
           createdAt={row.createdAt}
@@ -2264,7 +2247,7 @@ function AttemptFoldTimelineRow({ row }: { row: Extract<TimelineRow, { kind: "at
         )}
         <span className="text-xs font-medium text-foreground/80">
           {row.label}
-          {error ? ` · ${error}` : ""}
+          {error ? `, ${error}` : ""}
         </span>
         <span className="text-2xs text-muted-foreground">
           <T>Cut off by a steer</T>

@@ -259,9 +259,11 @@ const ComposerPendingUserInputCard = memo(function ComposerPendingUserInputCard(
           </span>
           {isCollapsed ? (
             <>
-              <ComposerBanner.Separator />
               <span
-                className={cn("min-w-0 flex-1 truncate text-secondary-label", questionTextAlign)}
+                className={cn(
+                  "ms-1 min-w-0 flex-1 truncate text-secondary-label",
+                  questionTextAlign,
+                )}
                 dir={markdownProseDirection(activeQuestion.question)}
               >
                 {activeQuestion.question}

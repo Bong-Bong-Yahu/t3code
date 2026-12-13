@@ -214,7 +214,7 @@ function SegmentPopover({
         {window.resetsAt ? (
           <Row label={gt({ context: "when the usage window resets" })`Resets`}>
             {formatUpcomingTimestamp(window.resetsAt, timestampFormat, now, undefined, m)}
-            {resetsIn ? ` · ${resetsIn}` : ""}
+            {resetsIn ? `, ${resetsIn}` : ""}
           </Row>
         ) : null}
         {timeLeft !== null ? (
@@ -501,11 +501,6 @@ function SegmentTriggers({
               {refillIn ?? ""}
               {credits ? (
                 <>
-                  {resetsIn ? (
-                    <span aria-hidden className="text-muted-foreground">
-                      ·
-                    </span>
-                  ) : null}
                   <span aria-hidden className="inline-flex items-center gap-0.5 font-semibold">
                     <TicketIcon className="size-3" aria-hidden />
                     {credits}
@@ -565,7 +560,6 @@ function LegendRow({
         {resetsIn ?? ""}
         {credits ? (
           <>
-            {resetsIn ? <span aria-hidden>·</span> : null}
             <span
               aria-hidden
               className="inline-flex items-center gap-0.5 font-semibold text-foreground"
@@ -872,7 +866,7 @@ export function UsageLimitsPooled({
                       {showUsed
                         ? gt`${{ used: usageLimitDisplayPercent(remaining, true) }}% used`
                         : gt`${{ remaining }}% left`}
-                      {reset ? ` · ${reset}` : ""}
+                      {reset ? `, ${reset}` : ""}
                     </span>
                   </div>
                 );

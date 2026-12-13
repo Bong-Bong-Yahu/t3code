@@ -8,7 +8,6 @@ import { msg } from "gt-react";
 import "culori/css";
 import { converter, parse } from "culori/fn";
 import {
-  BUILT_IN_THEMES,
   EMBER_THEME,
   GROVE_THEME,
   IRIS_THEME,
@@ -25,6 +24,7 @@ import {
   type ThemeSyntax,
   type ThemeVariants,
 } from "@t3tools/shared/themePalettes";
+import { KEELSON_THEME } from "./keelson/keelsonTheme";
 import {
   CONTEXT_CHIP_ACCENTS,
   contextChipColorVariable,
@@ -474,8 +474,9 @@ export function canonicalThemePreference(theme: string): string {
   return theme === LEGACY_T3_CHAT_DARK_THEME_ID ? theme : normalizeThemeId(theme);
 }
 
-function themeIdFromPreference(theme: ThemePreference): string {
-  return normalizeThemeId(theme);
+// Keelson is the only theme, so every stored preference (system, light, dark, or an old id) is it.
+function themeIdFromPreference(_theme: ThemePreference): string {
+  return KEELSON_THEME.id;
 }
 
 function legacyThemeMode(theme: ThemePreference): ThemeAppearance | null {
@@ -1274,7 +1275,7 @@ export function updateThemeColorFamily(
   }
 }
 
-const BUILT_IN_THEME_DEFINITIONS: ReadonlyArray<ThemeDefinition> = BUILT_IN_THEMES;
+const BUILT_IN_THEME_DEFINITIONS: ReadonlyArray<ThemeDefinition> = [KEELSON_THEME];
 
 export function getThemeDefinition(theme: ThemePreference): ThemeDefinition | null {
   const themeId = themeIdFromPreference(theme);
@@ -1809,29 +1810,14 @@ export function applyThemePalette(theme: ThemePreference, appearance?: ThemeAppe
 }
 
 export function resolveThemeAppearance(
-  theme: ThemePreference,
-  systemDark: boolean,
-  followSystem?: boolean,
-  appearanceMode?: ThemePreferenceMode,
-  halves?: ThemeHalves | null,
+  _theme: ThemePreference,
+  _systemDark: boolean,
+  _followSystem?: boolean,
+  _appearanceMode?: ThemePreferenceMode,
+  _halves?: ThemeHalves | null,
 ): "light" | "dark" {
-  const systemAppearance = systemDark ? "dark" : "light";
-  const mode = appearanceMode ?? ((followSystem ?? theme === "system") ? "system" : null);
-  if (mode === "system") {
-    if (halves?.[systemAppearance]) return systemAppearance;
-    const definition = getThemeDefinition(theme);
-    return definition && getThemeColorsForMode(definition, systemAppearance) === null
-      ? definition.appearance
-      : systemAppearance;
-  }
-  if (mode === "light" || mode === "dark") {
-    if (halves?.[mode]) return mode;
-    const definition = getThemeDefinition(theme);
-    return definition && getThemeColorsForMode(definition, mode) === null
-      ? definition.appearance
-      : mode;
-  }
-  return getThemePreferenceMode(theme) ?? "light";
+  // Keelson is dark only: every preference and the system setting resolve to its one appearance.
+  return "dark";
 }
 
 export function resolveDesktopTheme(

@@ -576,13 +576,13 @@ export function SetupAgentRow({
     const installing = isInstallRunning(install);
     const installedLine =
       phase === "signIn" || phase === "terminalSignIn"
-        ? gt`Installed · up next`
+        ? gt`Installed, up next`
         : gt({ context: "agent setup status" })`Up next`;
     const detail =
       state === "ready" ? (
         <span className="inline-flex items-center gap-1.5">
           <ReadyMark />
-          {provider.auth.label ? <span>· {provider.auth.label}</span> : null}
+          {provider.auth.label ? <span>{provider.auth.label}</span> : null}
         </span>
       ) : installing ? (
         <InstallProgressText install={install} />
@@ -642,7 +642,7 @@ export function SetupAgentRow({
 function InstallProgressText({ install }: { readonly install: ProviderInstallState | null }) {
   const gt = useGT();
   if (install === null || install.totalBytes === null) return gt`Installing…`;
-  return gt`Installing · ${{ downloaded: megabytes(install.downloadedBytes) }} of ${{ total: megabytes(install.totalBytes) }} MB`;
+  return gt`Installing, ${{ downloaded: megabytes(install.downloadedBytes) }} of ${{ total: megabytes(install.totalBytes) }} MB`;
 }
 
 // Keyed by the sign-in flow, so what the user did on one sign-in never carries to the next.
@@ -926,7 +926,7 @@ function StepBody({
         return (
           <StepTitle done>
             {provider.version
-              ? gt`Installed · ${{ version: provider.version }}`
+              ? gt`Installed, ${{ version: provider.version }}`
               : gt({ context: "agent setup step" })`Installed`}
           </StepTitle>
         );
@@ -1085,9 +1085,9 @@ function StepBody({
       if (done) {
         return (
           <StepTitle done>
-            {gt`${{ host }} opened`}{" "}
+            {gt`${{ host }} opened`}
             <span className="text-muted-foreground">
-              ·{" "}
+              ,{" "}
               <InlineButton tone="muted" onClick={() => openPage(step.url)}>
                 <T>Open again</T>
               </InlineButton>

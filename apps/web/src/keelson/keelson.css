@@ -1,0 +1,82 @@
+/* Keelson Style 3 over T3 Code. Loaded after index.css, so it wins by order. Colours come from
+   keelsonTheme.ts (the one dark palette); this file owns type, the wallpaper, glass, radii, motion
+   and the no-ellipsis rule. Keep it to what the palette cannot say. */
+
+@font-face {
+  font-family: Satoshi;
+  src: url("./fonts/satoshi_regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: Satoshi;
+  src: url("./fonts/satoshi_medium.ttf") format("truetype");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: Satoshi;
+  src: url("./fonts/satoshi_bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Commit Mono";
+  src: url("./fonts/commit_mono_regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  --font-sans: Satoshi, system-ui, sans-serif;
+  --font-mono: "Commit Mono", ui-monospace, monospace;
+  --radius: 1.25rem;
+  /* Apple-style spring for every transition that does not name its own curve */
+  --default-transition-timing-function: cubic-bezier(0.2, 0.9, 0.25, 1.04);
+  --default-transition-duration: 320ms;
+}
+
+html,
+body,
+#root {
+  background: #0d0c0a url("./wallpaper/keelson-wallpaper.jpg") center / cover fixed no-repeat;
+}
+
+/* Every panel floats over the wallpaper as frosted glass: the sidebar, and the page beside it */
+[data-slot="sidebar-inner"],
+[data-slot="sidebar-inset"] {
+  background: color-mix(in srgb, var(--sidebar) 62%, transparent) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(1.15);
+  backdrop-filter: blur(28px) saturate(1.15);
+  border: 1px solid rgba(255, 240, 220, 0.07);
+  border-radius: 1.5rem;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 240, 220, 0.12),
+    0 0.75rem 2.5rem rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+}
+/* the page's own wrappers and its top bar let the glass show through */
+[data-slot="sidebar-inset"] .bg-background {
+  background: transparent !important;
+}
+
+/* Text wraps; nothing is cut with an ellipsis */
+.truncate,
+[class*="text-ellipsis"] {
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  overflow-wrap: anywhere;
+}
+[class*="line-clamp-"] {
+  display: block !important;
+  -webkit-line-clamp: unset !important;
+  -webkit-box-orient: initial !important;
+  overflow: visible !important;
+  overflow-wrap: anywhere;
+}
+
+/* the composer's context row (checkout, branch, access) sits on the glass, not on a strip of its own */
+[class*="group/composer-context"] {
+  background: transparent !important;
+}

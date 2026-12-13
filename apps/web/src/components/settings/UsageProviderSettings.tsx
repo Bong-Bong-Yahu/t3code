@@ -68,8 +68,8 @@ export function UsageProviderSettings({
                 title={label}
                 description={
                   <span className="break-all">
-                    {source.enabled ? kindLabel : gt`${{ name: kindLabel }} · Disabled`}
-                    {label !== source.url ? ` · ${source.url}` : ""}
+                    {source.enabled ? kindLabel : gt`${{ name: kindLabel }}, Disabled`}
+                    {label !== source.url ? `, ${source.url}` : ""}
                   </span>
                 }
                 control={

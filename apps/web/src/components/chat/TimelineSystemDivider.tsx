@@ -9,7 +9,6 @@ export function TimelineSystemDivider(props: {
   readonly detail?: ReactNode | null;
   readonly tone?: "neutral" | "danger";
   readonly icon?: LucideIcon;
-  readonly showDetailSeparator?: boolean;
   readonly wrapDetail?: boolean;
   readonly actionLabel?: string;
   readonly onAction?: () => void;
@@ -35,7 +34,6 @@ export function TimelineSystemDivider(props: {
               (props.wrapDetail ? "whitespace-pre-wrap" : "max-w-80 truncate"),
           )}
         >
-          {props.showDetailSeparator === false ? null : "·\u00a0"}
           {props.detail}
         </span>
       ) : null}

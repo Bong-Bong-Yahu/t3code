@@ -1170,7 +1170,7 @@ export default function ChatView(props: ChatViewProps) {
     const workflowRun = activeThread?.workflowRun ?? null;
     if (workflowRun !== null) {
       return {
-        title: `${workflowRun.workflow} · ${workflowRun.step}`,
+        title: `${workflowRun.workflow}, ${workflowRun.step}`,
         relation: { label: gt`Step of the workflow run`, actionLabel: gt`Open run` },
         open: (): void => {
           void navigate({
@@ -3776,7 +3776,7 @@ export default function ChatView(props: ChatViewProps) {
           )}`,
     ]
       .filter((part) => part !== null)
-      .join(" · ") || null;
+      .join(", ") || null;
   // The end of the timeline holds the thread's present and next turns: what it is doing now,
   // its lifecycle status, guest messages awaiting you, then your queued messages.
   const timelineFooter =

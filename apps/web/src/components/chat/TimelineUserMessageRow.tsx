@@ -143,7 +143,7 @@ function UserFileCard({
             <T>Sending…</T>
           ) : (
             <>
-              {!pastedText && `${extension} · `}
+              {!pastedText && `${extension}, `}
               {formatBytes(file.sizeBytes)}
             </>
           )}
@@ -388,7 +388,6 @@ function ThreadMovedRow(props: {
       icon={MonitorUpIcon}
       // A read-only view has no environment of its own to name as the destination.
       label={from !== null && arrives === null ? gt`Thread moved from` : gt`Thread moved`}
-      showDetailSeparator={false}
       detail={
         <span className="inline-flex min-w-0 flex-wrap items-center justify-center gap-1.5">
           {from === null ? gt`from another machine` : endpoint(from)}
@@ -1305,7 +1304,7 @@ function UserMessageIntentMarker({
     >
       <Redo2Icon aria-hidden="true" className="size-3" />
       {unread
-        ? gt`Steer · waiting to be read`
+        ? gt`Steer, waiting to be read`
         : gt({ context: "noun, a message that steers the running turn" })`Steer`}
     </SharedTooltipTrigger>
   );

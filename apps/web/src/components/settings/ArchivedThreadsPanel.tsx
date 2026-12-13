@@ -34,15 +34,15 @@ import { textDirection } from "~/textDirection";
 const ARCHIVE_ACTIONS = [
   {
     action: "unarchive",
-    label: msg("Unarchive"),
-    threadLabel: ({ title }: { title: string }) => msg`Unarchive ${{ title }}`,
+    label: msg("Restore"),
+    threadLabel: ({ title }: { title: string }) => msg`Restore ${{ title }}`,
     failureTitle: msg("Failed to unarchive thread"),
     Icon: ArchiveX,
   },
   {
     action: "delete",
-    label: msg({ context: "verb, deletes a thread" })`Delete`,
-    threadLabel: ({ title }: { title: string }) => msg`Delete ${{ title }}`,
+    label: msg({ context: "verb, deletes a thread" })`Delete Forever`,
+    threadLabel: ({ title }: { title: string }) => msg`Delete Forever ${{ title }}`,
     failureTitle: msg("Failed to delete thread"),
     Icon: Trash2Icon,
   },
@@ -280,7 +280,7 @@ export function ArchivedThreadsPanel() {
         title={<span dir={textDirection(thread.title)}>{thread.title}</span>}
         description={
           <span className={hasMultipleEnvironments ? "block truncate" : undefined}>
-            {hasMultipleEnvironments ? `${thread.environmentLabel} · ` : null}
+            {hasMultipleEnvironments ? `${thread.environmentLabel}, ` : null}
             <T>
               Archived{" "}
               <Var>
@@ -332,7 +332,7 @@ export function ArchivedThreadsPanel() {
         >
           <PageEmptyState
             icon={<ArchiveIcon />}
-            title={gt`No archived threads`}
+            title={gt`Nothing recently deleted`}
             description={gt`Threads you archive stay here and can be restored at any time.`}
           >
             <PageEmptyTiles>

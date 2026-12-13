@@ -882,8 +882,8 @@ function LinkedPullRequestMiniListItem({
             <T context="a native stack of pull requests">stack</T>
           ) : (
             <T context="a chain of pull requests based on each other">chain</T>
-          )}{" "}
-          · {line.stack.size}
+          )}
+          , {line.stack.size}
         </span>
       ) : null}
     </ThreadPullRequestMiniListItem>

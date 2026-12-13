@@ -546,10 +546,9 @@ export function WorkflowRunFeed({
               </Button>
             )}
           </div>
-          <p className="flex flex-wrap items-center gap-x-1.5 text-xs text-muted-foreground">
+          <p className="flex flex-wrap items-center gap-x-2 text-xs text-muted-foreground">
             <WorkflowChip name={run.workflow} />
             <span>{run.workflow}</span>
-            <span aria-hidden>·</span>
             <span>
               <T>
                 started{" "}
@@ -560,7 +559,6 @@ export function WorkflowRunFeed({
             </span>
             {run.status === "paused" ? null : (
               <>
-                <span aria-hidden>·</span>
                 <span>
                   {ended
                     ? gt`took ${{ duration: formatDuration(ranMs, m) }}`
@@ -570,7 +568,6 @@ export function WorkflowRunFeed({
             )}
             {run.retired ? (
               <>
-                <span aria-hidden>·</span>
                 <span>
                   <T>its version is no longer registered</T>
                 </span>
@@ -1060,8 +1057,8 @@ function WorkflowTimeline({
             draw={row.endMs > openedAtMs}
             name={
               names.length <= 2
-                ? names.join(" · ")
-                : gt`${{ names: names.slice(0, 2).join(" · ") }} and ${{ count: names.length - 2 }} more`
+                ? names.join(", ")
+                : gt`${{ names: names.slice(0, 2).join(", ") }} and ${{ count: names.length - 2 }} more`
             }
             duration={workflowStepTime(Math.max(0, row.endMs - row.startMs), m, locale)}
             selected={focus === key}
@@ -1561,7 +1558,7 @@ function WorkflowBeatCard({
   const sessionId = useEnvironmentSessionId(environmentId);
   const under = beat.status === "running";
   const length = formatDuration(elapsedOf(beat), m);
-  const tries = beat.attempts > 1 ? ` · ${nthTry(beat.attempts, m)}` : "";
+  const tries = beat.attempts > 1 ? `, ${nthTry(beat.attempts, m)}` : "";
   switch (beat.kind) {
     case "agent":
       return (
@@ -1586,10 +1583,10 @@ function WorkflowBeatCard({
                   : gt`Withdrawn by ${{ by: withdrawal.by }}: ${{ reason: withdrawal.reason }}`}
               </p>
             }
-          >{`${gt`withdrawn`} · ${length}`}</Note>
+          >{`${gt`withdrawn`}, ${length}`}</Note>
         );
       if (answer === null)
-        return <Note label={beat.name}>{`${gt`nobody answered`} · ${length}`}</Note>;
+        return <Note label={beat.name}>{`${gt`nobody answered`}, ${length}`}</Note>;
       // This client's own answer reads "You"; anyone else's, another device of yours too, its name.
       const who = isOwnWorkflowAnswer(answer, sessionId) ? null : answer.answeredBy;
       return (
@@ -1644,7 +1641,7 @@ function WorkflowBeatCard({
       );
     }
     case "sleep": {
-      if (!under) return <Note label={beat.name}>{`${gt`slept`} · ${length}`}</Note>;
+      if (!under) return <Note label={beat.name}>{`${gt`slept`}, ${length}`}</Note>;
       const wakes = beat.detail === null ? Number.NaN : Date.parse(beat.detail);
       return (
         <FeedCard tone="quiet" label={beat.name}>
@@ -1661,7 +1658,7 @@ function WorkflowBeatCard({
       );
     }
     case "wait":
-      if (!under) return <Note label={beat.name}>{`${gt`waited`} · ${length}`}</Note>;
+      if (!under) return <Note label={beat.name}>{`${gt`waited`}, ${length}`}</Note>;
       return (
         <FeedCard tone="quiet" label={beat.name}>
           <CardHead
@@ -1672,13 +1669,13 @@ function WorkflowBeatCard({
         </FeedCard>
       );
     case "queue":
-      if (!under) return <Note label={beat.name}>{`${gt`queued`} · ${length}`}</Note>;
+      if (!under) return <Note label={beat.name}>{`${gt`queued`}, ${length}`}</Note>;
       return (
         <FeedCard tone="quiet" label={beat.name}>
           <CardHead
             mark={<HourglassIcon className="size-3.5 text-muted-foreground" />}
             name={beat.name}
-            sub={`${queuedText(beat, m)} · ${length}`}
+            sub={`${queuedText(beat, m)}, ${length}`}
           />
         </FeedCard>
       );
@@ -1691,8 +1688,8 @@ function WorkflowBeatCard({
             name={title}
             sub={
               child === null
-                ? `${beat.childRun?.workflow ?? ""} · ${length}`
-                : `${child.run.workflow} · ${workflowRunNow(child, m)}`
+                ? `${beat.childRun?.workflow ?? ""}, ${length}`
+                : `${child.run.workflow}, ${workflowRunNow(child, m)}`
             }
             action={
               <>
@@ -1725,7 +1722,7 @@ function WorkflowBeatCard({
       const lines = workflowResultLines(beat.result);
       return (
         <Note label={beat.name} detail={<ResultLines lines={lines} />}>
-          {beat.status === "failed" ? `${gt`failed`} · ${length}` : length}
+          {beat.status === "failed" ? `${gt`failed`}, ${length}` : length}
           {tries}
         </Note>
       );
@@ -1782,7 +1779,7 @@ function WorkflowAgentCard({
     elsewhere ? gt`on ${{ environment: threadOpen.label ?? threadEnvironmentId }}` : null,
   ]
     .filter((part) => part !== null)
-    .join(" · ");
+    .join(", ");
   return (
     <FeedCard label={beat.name}>
       <CardHead
@@ -1898,8 +1895,8 @@ function WorkflowPauseCard({
         }
         sub={
           <>
-            {attempts > 0 ? `${nthTry(attempts, m)} · ` : null}
-            <RelativeLabel value={run.updatedAt} /> · {next}
+            {attempts > 0 ? `${nthTry(attempts, m)}, ` : null}
+            <RelativeLabel value={run.updatedAt} />, {next}
           </>
         }
         action={
@@ -2007,8 +2004,8 @@ function WorkflowQuestionCard({
             asked{" "}
             <Var>
               <RelativeLabel value={question.askedAt} />
-            </Var>{" "}
-            · the run waits for you
+            </Var>
+            , the run waits for you
           </T>
         </span>
       </p>

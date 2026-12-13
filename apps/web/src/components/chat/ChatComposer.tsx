@@ -4607,7 +4607,7 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
                       {offeredPromptSuggestion}
                     </span>
                   ) : (
-                    gt`Ask anything...`
+                    gt`Message`
                   )}
                 </button>
                 {collapsedComposerImagePreviews}

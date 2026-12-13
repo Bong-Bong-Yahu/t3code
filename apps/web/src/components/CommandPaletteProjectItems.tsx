@@ -14,7 +14,7 @@ import {
 } from "./CommandPalette.logic";
 import { EnvironmentMachineIcon } from "./EnvironmentMachineIcon";
 import { ProjectFavicon } from "./ProjectFavicon";
-import { COMMAND_PALETTE_META_ICON_CLASS, CommandPaletteMetaDot } from "./ThreadCommandSubtitle";
+import { COMMAND_PALETTE_META_ICON_CLASS } from "./ThreadCommandSubtitle";
 
 export interface CommandPaletteProjectLocation {
   readonly kind: "local" | "remote";
@@ -72,7 +72,7 @@ export function buildProjectSearchItems(input: ProjectItemsInput, resolve: Messa
         resolve,
       );
       return members.length > 1 ? (
-        <span className="truncate">{metadata.environmentLabels.join(" · ")}</span>
+        <span className="truncate">{metadata.environmentLabels.join(", ")}</span>
       ) : (
         <ProjectLocationDescription
           location={input.locationByEnvironmentId.get(project.environmentId)}
@@ -129,14 +129,11 @@ function ProjectLocationDescription(props: {
     machine: "server",
   };
   return (
-    <span className="flex min-w-0 items-center gap-1">
+    <span className="flex min-w-0 items-center gap-2">
       {props.current ? (
-        <>
-          <span className="shrink-0">
-            <T context="this project is the current one">Current</T>
-          </span>
-          <CommandPaletteMetaDot />
-        </>
+        <span className="shrink-0">
+          <T context="this project is the current one">Current</T>
+        </span>
       ) : null}
       <span className="inline-flex min-w-0 items-center gap-1">
         {location.kind === "remote" ? (
@@ -148,7 +145,6 @@ function ProjectLocationDescription(props: {
         ) : null}
         <span className="truncate">{location.label}</span>
       </span>
-      <CommandPaletteMetaDot />
       <span className="min-w-0 flex-1 truncate">{props.workspaceRoot}</span>
     </span>
   );

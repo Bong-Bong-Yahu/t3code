@@ -441,7 +441,7 @@ function ProviderSettingsPanelContent(target: ProviderSettingsTarget) {
                 }
                 label={
                   <>
-                    {detail} · {statusText}
+                    {detail}, {statusText}
                   </>
                 }
               />
